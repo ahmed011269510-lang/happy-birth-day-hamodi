@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطوبة يزن وليان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <!-- شاشة افتتاحية: افتح الدعوة -->
+  <section class="envelope-gate" id="envelope-gate" aria-label="فتح الدعوة">
+    <div class="envelope-card">
+      <p class="envelope-kicker">دعوة خاصة</p>
+      <h2 class="envelope-names">
+        <span>يزن</span>
+        <em class="amp">&amp;</em>
+        <span>ليان</span>
+      </h2>
+      <p class="envelope-sub">يسعدنا مشاركتكم فرحة خطوبتنا</p>
+      <button type="button" class="open-invite-btn" id="open-invite-btn">
+        افتح الدعوة
+      </button>
+    </div>
+  </section>
+
+  <!-- زر تشغيل/إيقاف الأغنية -->
+  <button
+    type="button"
+    class="audio-toggle"
+    id="audio-toggle"
+    aria-pressed="false"
+    aria-label="تشغيل أو إيقاف الموسيقى"
+  >
+    <span class="audio-bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="audio-label" id="audio-label">تشغيل الموسيقى</span>
+  </button>
+
+  <audio id="bg-audio" src="y.mp3" loop preload="auto"></audio>
+
+  <main class="invitation" id="invitation-main">
+    <!-- الجزء الأول: الغلاف -->
+    <header class="hero">
+      <p class="eyebrow reveal" style="--delay: 0.05s">بسم الله الرحمن الرحيم</p>
+      <p class="verse reveal" style="--delay: 0.16s">
+        «وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً»
+      </p>
+
+      <div class="divider reveal" style="--delay: 0.26s" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+        </svg>
+        <span></span>
+      </div>
+
+      <p class="invite-lead reveal" style="--delay: 0.34s">يتشرفان بدعوتكم لمشاركتهما فرحة خطوبتهما</p>
+
+      <h1 class="names reveal" style="--delay: 0.44s">
+        <span>يزن</span>
+        <em class="amp">&amp;</em>
+        <span>ليان</span>
+      </h1>
+
+      <p class="subtitle reveal" style="--delay: 0.54s">حضوركم يضفي على ليلتنا بهجةً لا تكتمل إلا بكم</p>
+
+      <!-- مكان صورة y.jpg ظاهر في الصفحة -->
+      <figure class="photo-frame reveal" style="--delay: 0.6s" id="photo-frame">
+        <img src="y.jpg" alt="يزن وليان" id="couple-photo" />
+        <figcaption>لحظة تبدأ منها حكايتنا</figcaption>
+      </figure>
+
+      <div class="hero-cta reveal" style="--delay: 0.68s">
+        <button type="button" class="reveal-part-btn" id="open-part-two" aria-expanded="false" aria-controls="part-two">
+          <span>اكتشف تفاصيل الدعوة</span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- الجزء الثاني: يظهر بعد الضغط على الزر -->
+    <div class="part-two" id="part-two" hidden>
+      <!-- تفاصيل الموعد والمكان -->
+      <section class="details reveal" style="--delay: 0.1s" aria-label="تفاصيل الحفل">
+        <div class="detail-item">
+          <span class="label">التاريخ</span>
+          <strong class="value">الجمعة، ١٥ مايو ٢٠٢٧</strong>
+          <span class="meta"></span>
+        </div>
+
+        <div class="detail-sep" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="label">الوقت</span>
+          <strong class="value">٧:٣٠ مساءً</strong>
+          <span class="meta">استقبال الضيوف من ٧:٠٠ مساءً</span>
+        </div>
+
+        <div class="detail-sep" aria-hidden="true"></div>
+
+        <div class="detail-item">
+          <span class="label">المكان</span>
+          <strong class="value">Crystal Hall</strong>
+          <span class="meta"></span>
+        </div>
+      </section>
+
+      <!-- عداد تنازلي هادئ -->
+      <section class="countdown reveal" style="--delay: 0.2s" aria-label="الوقت المتبقي على الحفل">
+        <p class="section-kicker">الوقت المتبقي</p>
+        <div class="timer-grid" id="countdown">
+          <div class="time-unit">
+            <span class="num" id="days">00</span>
+            <span class="unit">يوم</span>
+          </div>
+          <div class="time-unit">
+            <span class="num" id="hours">00</span>
+            <span class="unit">ساعة</span>
+          </div>
+          <div class="time-unit">
+            <span class="num" id="minutes">00</span>
+            <span class="unit">دقيقة</span>
+          </div>
+          <div class="time-unit">
+            <span class="num" id="seconds">00</span>
+            <span class="unit">ثانية</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- نموذج تأكيد الحضور RSVP -->
+      <section class="rsvp reveal" style="--delay: 0.28s" id="rsvp" aria-labelledby="rsvp-title">
+        <div class="rsvp-header">
+          <p class="section-kicker">تأكيد الحضور</p>
+          <h2 id="rsvp-title">يسعدنا معرفة ردكم</h2>
+          <p class="rsvp-note">نرجو تأكيد الحضور حتى نتمكن من استقبالكم بأفضل صورة.</p>
+        </div>
+
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="guest-name">الاسم الكامل</label>
+            <input
+              type="text"
+              id="guest-name"
+              name="guestName"
+              placeholder="مثال: أحمد محمد"
+              required
+              autocomplete="name"
+            />
+            <small class="error-msg" id="name-error"></small>
+          </div>
+
+          <div class="field">
+            <span class="field-label">هل ستشرفنا بالحضور؟</span>
+            <div class="attendance-options" role="radiogroup" aria-label="حالة الحضور">
+              <label class="option-card">
+                <input type="radio" name="attendance" value="نعم، سأحضر" checked />
+                <span class="option-body">
+                  <strong>بكل سرور، سأحضر</strong>
+                  <small>ننتظرك بكل شوق</small>
+                </span>
+              </label>
+
+              <label class="option-card">
+                <input type="radio" name="attendance" value="أعتذر عن الحضور" />
+                <span class="option-body">
+                  <strong>أعتذر عن الحضور</strong>
+                  <small>أتمنى لكم كل السعادة</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field" id="guests-count-field">
+            <label for="guests-count">عدد الأفراد</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="decrease-btn" aria-label="تقليل العدد">−</button>
+              <input
+                type="number"
+                id="guests-count"
+                name="guestsCount"
+                value="1"
+                min="1"
+                max="10"
+                readonly
+              />
+              <button type="button" class="stepper-btn" id="increase-btn" aria-label="زيادة العدد">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="guest-wish">رسالة تهنئة <span class="optional">(اختياري)</span></label>
+            <textarea
+              id="guest-wish"
+              name="guestWish"
+              rows="3"
+              maxlength="300"
+              placeholder="اكتب كلمة جميلة أو دعوة ليزن وليان..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-btn">
+            تأكيد الرد
+          </button>
+
+          <p class="form-hint" id="form-hint"></p>
+        </form>
+
+        <!-- رسالة الشكر بعد الإرسال -->
+        <div class="confirmation" id="confirmation" hidden>
+          <div class="check-circle" aria-hidden="true">✓</div>
+          <h3 id="confirm-title">شكراً لك!</h3>
+          <p id="confirm-message"></p>
+          <blockquote class="confirm-wish" id="confirm-wish" hidden></blockquote>
+          <button type="button" class="ghost-btn" id="edit-btn">تعديل الرد</button>
+        </div>
+      </section>
+
+      <footer class="footer reveal" style="--delay: 0.34s">
+        <p>يزن &amp; ليان</p>
+        <span>دمتم بألف خير</span>
+      </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
