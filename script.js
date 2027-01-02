@@ -238,9 +238,9 @@ vinylPlayer.addEventListener("click", () => {
   if (isPlaying) {
     vinylDisc.classList.add("playing");
     playStatus.textContent = "❚❚";
-    musicHint.textContent = "شغالة دلوقتي... 🎵";
+    musicHint.textContent = "";
     bgMusic.play().catch(() => {
-      musicHint.textContent = "حط ملف n.mp3 جنب الصفحة لتشغيل الأغنية";
+      musicHint.textContent = "";
     });
   } else {
     vinylDisc.classList.remove("playing");
